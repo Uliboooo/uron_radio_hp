@@ -1,17 +1,77 @@
 ---
+import "../style/global.css";
+import Header from "../components/Heder.astro";
 
+const list = [
+  {
+    number: 1,
+    title: "Are You Happiness?",
+    desc: "Obsidianの話からAI開発への色々、人間関係観まで幅広くグダグダ話しました。学生の雑談をそのまま垂れ流したようなラジオ()です。よければ。",
+  },
+];
 ---
 
-<html lang="en">
+<html lang="ja">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<script is:inline>
+			(() => {
+				const storageKey = "theme";
+				const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+				try {
+					const storedTheme = localStorage.getItem(storageKey);
+					const theme =
+						storedTheme === "light" || storedTheme === "dark"
+							? storedTheme
+							: mediaQuery.matches
+								? "dark"
+								: "light";
+
+					document.documentElement.dataset.theme = theme;
+					document.documentElement.style.colorScheme = theme;
+				} catch {
+					const fallbackTheme = mediaQuery.matches ? "dark" : "light";
+					document.documentElement.dataset.theme = fallbackTheme;
+					document.documentElement.style.colorScheme = fallbackTheme;
+				}
+			})();
+		</script>
+		<title>うろんRadio@LazyNoon</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+        <Header>
+      <section>
+        <h2>About</h2>
+        <p>情報系大学生2人による胡乱な話をしていく雑談ラジオです。<br />最近あったIT関連の話から、プログラミングの話、人生観まで、学生による胡乱な話です。</p>
+      </section>
+
+      <section class="episodes">
+        <h2>Episodes</h2>
+        <ol>
+          {list.map((item, _) => (
+          <li><article>
+            <h3 class="ep_title">#{item.number} {item.title}</h3>
+            <p class="ep_desc">{item.desc}</p>
+            </article></li>))}
+        </ol>
+      </section>
+    </Header>
+
 	</body>
 </html>
+
+<style>
+  .episodes {
+    ol {
+      list-style: none;
+      padding-left: 0;
+    }
+  }
+
+</style>
+

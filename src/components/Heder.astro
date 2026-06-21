@@ -1,0 +1,336 @@
+---
+---
+
+<div id="header" class="header">
+  <h1>うろんRadio@LazyNoon</h1>
+
+  <button
+    id="theme-toggle"
+    class="theme-toggle"
+    type="button"
+    aria-label="Toggle color theme"
+    aria-pressed="false"
+  >
+    <span class="theme-toggle__icon" aria-hidden="true">☀️</span>
+  </button>
+</div>
+
+<section id="hero" class="hero">
+  <div id="title" class="title">
+    <h1>うろんRadio@LazyNoon</h1>
+    <p class="sub_title">~スーツとスカートとVim~</p>
+  </div>
+
+  <div class="scroll-indicator" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M7 8l5 5 5-5" />
+      <path d="M7 13l5 5 5-5" />
+    </svg>
+  </div>
+</section>
+
+<main>
+  <slot />
+</main>
+
+<script>
+  const header = document.getElementById("header");
+  const hero = document.getElementById("hero");
+  const title = document.getElementById("title");
+  const subtitle = document.querySelector(".sub_title");
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeIcon = themeToggle?.querySelector(".theme-toggle__icon");
+  const storageKey = "theme";
+  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const applyTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+
+    if (themeIcon) {
+      themeIcon.textContent = theme === "dark" ? "🌙" : "☀️";
+    }
+
+    themeToggle?.setAttribute("aria-pressed", String(theme === "dark"));
+    themeToggle?.setAttribute(
+      "aria-label",
+      `Switch to ${theme === "dark" ? "light" : "dark"} mode`
+    );
+  };
+
+  const getStoredTheme = () => {
+    try {
+      const storedTheme = localStorage.getItem(storageKey);
+
+      return storedTheme === "light" || storedTheme === "dark"
+        ? storedTheme
+        : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const setStoredTheme = (theme) => {
+    try {
+      localStorage.setItem(storageKey, theme);
+    } catch {
+      return;
+    }
+  };
+
+  applyTheme(getStoredTheme() ?? (mediaQuery.matches ? "dark" : "light"));
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      header?.classList.toggle("visible", !entry.isIntersecting);
+    },
+    {
+      threshold: 0,
+      rootMargin: "-120px 0px 0px 0px",
+    }
+  );
+
+  if (hero) {
+    observer.observe(hero);
+  }
+
+  themeToggle?.addEventListener("click", () => {
+    const currentTheme = document.documentElement.dataset.theme === "dark"
+      ? "dark"
+      : "light";
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(nextTheme);
+    setStoredTheme(nextTheme);
+  });
+
+  mediaQuery.addEventListener("change", (event) => {
+    if (getStoredTheme()) {
+      return;
+    }
+
+    applyTheme(event.matches ? "dark" : "light");
+  });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = Math.min(window.scrollY, 500);
+      const progress = y / 500;
+
+      const heroHeight = 90 - progress * 50;
+
+      hero.style.height = `${Math.max(heroHeight, 40)}vh`;
+
+      title?.style.setProperty(
+        "transform",
+        `translateY(${-progress * 80}px) scale(${1 - progress * 0.35})`
+      );
+
+      title?.style.setProperty(
+        "opacity",
+        `${1 - progress * 0.25}`
+      );
+
+      subtitle?.style.setProperty(
+        "opacity",
+        `${1 - progress * 2}`
+      );
+    },
+    { passive: true }
+  );
+</script>
+
+<style>
+  :root {
+    --header-height: 64px;
+    --background: #ffffff;
+    --text-color: #0f0f0f;
+    --header-background: rgb(255 255 255 / 0.72);
+    --header-border: rgb(15 15 15 / 0.08);
+    --toggle-background: rgb(15 15 15 / 0.06);
+    --toggle-background-hover: rgb(15 15 15 / 0.12);
+  }
+
+  :root[data-theme="dark"] {
+    --background: #0f0f0f;
+    --text-color: #ffffff;
+    --header-background: rgb(15 15 15 / 0.6);
+    --header-border: rgb(255 255 255 / 0.08);
+    --toggle-background: rgb(255 255 255 / 0.12);
+    --toggle-background-hover: rgb(255 255 255 / 0.18);
+  }
+
+  html,
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--text-color);
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .hero {
+    position: relative;
+
+    height: 90vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    transition: height 120ms linear;
+  }
+
+  .title {
+    text-align: center;
+
+    transform-origin: center center;
+
+    will-change: transform, opacity;
+  }
+
+  .title h1 {
+    margin: 0;
+
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.1;
+  }
+
+  .sub_title {
+    margin-top: 0.75rem;
+
+    text-align: right;
+
+    font-size: clamp(1rem, 2vw, 2rem);
+
+    opacity: 1;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+
+    left: 50%;
+    bottom: 2rem;
+
+    transform: translateX(-50%);
+
+    opacity: 0.6;
+
+    pointer-events: none;
+
+    animation: float 2s ease-in-out infinite;
+  }
+
+  .scroll-indicator svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: var(--header-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 1rem;
+
+    backdrop-filter: blur(20px);
+    background: var(--header-background);
+
+    border-bottom: 1px solid var(--header-border);
+
+    opacity: 0;
+    transform: translateY(-100%);
+
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      opacity 200ms ease,
+      transform 200ms ease;
+
+    z-index: 1000;
+  }
+
+  .header.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .header h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 2.5rem;
+    height: 2.5rem;
+
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+
+    background: var(--toggle-background);
+    color: inherit;
+    cursor: pointer;
+
+    transition: background-color 200ms ease;
+  }
+
+  .theme-toggle:hover {
+    background: var(--toggle-background-hover);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .theme-toggle__icon {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 4rem 2rem 8rem;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+      transform: translateX(-50%) translateY(10px);
+    }
+  }
+</style>
