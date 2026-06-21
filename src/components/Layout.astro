@@ -1,7 +1,8 @@
 ---
+import Footer from "../components/Footer.astro";
 ---
 
-<div id="header" class="header">
+<header id="site-header" class="header">
   <h1>うろんRadio@LazyNoon</h1>
 
   <button
@@ -13,7 +14,7 @@
   >
     <span class="theme-toggle__icon" aria-hidden="true">☀️</span>
   </button>
-</div>
+</header>
 
 <section id="hero" class="hero">
   <div id="title" class="title">
@@ -38,10 +39,11 @@
 
 <main>
   <slot />
+  <Footer />
 </main>
 
 <script>
-  const header = document.getElementById("header");
+  const header = document.getElementById("site-header");
   const hero = document.getElementById("hero");
   const title = document.getElementById("title");
   const subtitle = document.querySelector(".sub_title");

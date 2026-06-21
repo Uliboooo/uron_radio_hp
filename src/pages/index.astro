@@ -1,12 +1,13 @@
 ---
 import "../style/global.css";
-import Header from "../components/Heder.astro";
+import Layout from "../components/Layout.astro";
 
 const list = [
   {
     number: 1,
     title: "Are You Happiness?",
     desc: "Obsidianの話からAI開発への色々、人間関係観まで幅広くグダグダ話しました。学生の雑談をそのまま垂れ流したようなラジオ()です。よければ。",
+    yt: "https://youtu.be/x5PEwt4oP0Y?si=C7wsMM2TIUOo-c75",
   },
 ];
 ---
@@ -44,28 +45,178 @@ const list = [
 		<title>うろんRadio@LazyNoon</title>
 	</head>
 	<body>
-        <Header>
-      <section>
-        <h2>About</h2>
-        <p>情報系大学生2人による胡乱な話をしていく雑談ラジオです。<br />最近あったIT関連の話から、プログラミングの話、人生観まで、学生による胡乱な話です。</p>
+		<Layout>
+			<section class="members">
+				<h2>About</h2>
+				<p>
+					情報系大学生2人による胡乱な話をしていく雑談ラジオです。<br />最近あったIT関連の話から、プログラミングの話、人生観まで、学生による胡乱な話です。
+				</p>
+        <p>名前は胡乱 + Radio + 怠惰な + 日曜午後に好きな格好と共有の趣味を合わせた形。</p>
+
+        <h3>Listen to</h3>
+        <a href="#episodes" class="link--underline">Go to each Episodes</a>
+        <ul>
+          <li><a href="https://youtube.com/@uronradio.lazynoon?si=1mC6WVRelKpqdCgn" class="link--underline link--external" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+
+
+        <h3>Members</h3>
+        <ul>
+          <li>
+            <p class="mem_name">Uliboooo</p>
+            <p>(19) 文字と小説とプログラミングが好きです。Rust/Linux</p>
+            <a href="https://x.com/Uliboooo" class="link--underline link--external" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="https://about.uliboooo.dev/uliboooo/" class="link--underline link--external" target="_blank" rel="noopener noreferrer">About Me</a>
+            <a href="https://github.com/Uliboooo" class="link--underline link--external" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li>
+            <p class="mem_name">八取 來亜</p>
+            <p>大学で情報学について学ぶ。主にサイバーセキュリティの講義を受け、現在は技術系ブログサービスでポエムを書き漁る仕事に従事(予定)。言語はRustとTypeScript、環境はLinux(特にArch LinuxとNixOS)とNeovim推し。</p>
+            <a href="https://x.com/Raia_Hattorio" class="link--underline link--external" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="https://zenn.dev/raia_hattori" class="link--underline link--external" target="_blank" rel="noopener noreferrer">Zenn</a>
+            <a href="https://github.com/liar2357" class="link--underline link--external" target="_blank" rel="noopener noreferrer">GitHub</a>
+
+          </li>
+        </ul>
+
       </section>
 
-      <section class="episodes">
-        <h2>Episodes</h2>
-        <ol>
-          {list.map((item, _) => (
-          <li><article>
-            <h3 class="ep_title">#{item.number} {item.title}</h3>
-            <p class="ep_desc">{item.desc}</p>
-            </article></li>))}
-        </ol>
-      </section>
-    </Header>
+			<section class="episodes" id="episodes">
+				<h2>Episodes</h2>
+				<ol>
+					{list.map((item) => (
+						<li>
+							<article>
+								<h3 class="ep_title">#{item.number} {item.title}</h3>
+								<p class="ep_desc">{item.desc}</p>
+                <a href={item.yt} class="link--underline link--external" target="_blank" rel="noopener noreferrer">YouTube</a>
+							</article>
+						</li>
+					))}
+				</ol>
+			</section>
+		</Layout>
 
 	</body>
 </html>
 
 <style>
+  :root {
+    --a-link: #0000EE;
+    --a-link-in-post: #2273f5;
+    --a-link-in-post-hovered: #da70d6;
+    --a-under-in-post-hovered: #da70d6;
+  }
+  .root.dark {
+    --a-link: #8ab4f8;
+    --a-link-in-post: #9cc0fa;
+    --a-link-in-post-hovered: #ffb3ff;
+    --a-under-in-post-hovered: #ffb3ff;
+  }
+
+  body {
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    ol {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    a {
+      color: var(--a-link-in-post);
+      text-decoration: none;
+      font-size: 1.05rem;
+      background-image: linear-gradient(var(--a-under-in-post-hovered), var(--a-under-in-post-hovered));
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      background-size: 0 1px;
+      transition: background-size 0.3s ease-in-out;
+      padding-bottom: 0;
+    }
+
+    a:hover {
+      color: var(--a-link-in-post-hovered);
+      background-size: 100% 1px;
+    }
+
+    a.no-deco-link,
+    a:has(img[alt*="#no-deco"]) {
+      background-image: none !important;
+      text-decoration: none !important;
+    }
+
+    a.no-deco-link:hover,
+    a:has(img[alt*="#no-deco"]):hover {
+      background-size: 0 0 !important;
+      color: inherit;
+    }
+
+    a.no-deco-link::after,
+    a:has(img[alt*="#no-deco"])::after {
+      display: none !important;
+    }
+
+    /* ベース：下線スタイル */
+    .link--underline,
+    .link--underline:visited {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-size: 0% 1.5px;
+      background-repeat: no-repeat;
+      background-position: left bottom;
+      transition: background-size 0.3s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .link--underline:hover {
+      background-size: 100% 1.5px;
+      color: var(--a-link-in-post-hovered);
+      background-image: linear-gradient(var(--a-under-in-post-hovered), var(--a-under-in-post-hovered));
+      opacity: 0.7;
+    }
+
+    .link--external::after {
+      content: "";
+      display: inline-block;
+      width: 0.9em;
+      height: 0.9em;
+      margin-left: 0;
+
+      background-color: currentColor;
+
+      -webkit-mask-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"%3E%3Cline x1="7" y1="17" x2="17" y2="7"%3E%3C/line%3E%3Cpolyline points="7 7 17 7 17 17"%3E%3C/polyline%3E%3C/svg%3E');
+      mask-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"%3E%3Cline x1="7" y1="17" x2="17" y2="7"%3E%3C/line%3E%3Cpolyline points="7 7 17 7 17 17"%3E%3C/polyline%3E%3C/svg%3E');
+
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+
+      transition: transform 0.2s ease;
+    }
+
+    .link--external:hover::after {
+      transform: translate(1px, -1px);
+    }
+  }
+
+  .members {
+    ul {
+      padding-left: 1rem;
+    }
+
+    .mem_name {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+  }
+
   .episodes {
     ol {
       list-style: none;
@@ -73,5 +224,6 @@ const list = [
     }
   }
 
-</style>
 
+
+</style>
