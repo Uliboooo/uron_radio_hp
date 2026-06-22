@@ -1,5 +1,4 @@
-body
-
-{
-  
+:root {
+  --base-fonts-sans: "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Arial "Roboto", "Noto Sans JP", sans;
+  --base-fonts-mono: "Annotation Mono", "Fira Code", Consolas, 'Liberation Mono', Menlo, monospace;
 }

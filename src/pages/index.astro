@@ -2,12 +2,29 @@
 import "../style/global.css";
 import Layout from "../components/Layout.astro";
 
-const list = [
+const ep_list = [
   {
     number: 1,
     title: "Are You Happiness?",
     desc: "Obsidianの話からAI開発への色々、人間関係観まで幅広くグダグダ話しました。学生の雑談をそのまま垂れ流したようなラジオ()です。よければ。",
+    datetime: "2026-Jun-22",
     yt: "https://youtu.be/x5PEwt4oP0Y?si=C7wsMM2TIUOo-c75",
+    sp: "https://open.spotify.com/episode/4dsgzdJOVRRLyH4fLNKyV3?si=cH31EDE2SIeeq0_CVuEEHw",
+  },
+];
+
+const sns_list = [
+  {
+    link: "https://open.spotify.com/show/033CazgfIqcuUbKjP2yCdx",
+    prov: "spotify",
+    img_path: "/logos/spotify.png",
+    img_alt: "Spotify logo",
+  },
+  {
+    link: "https://youtube.com/@uronradio.lazynoon?si=1mC6WVRelKpqdCgn",
+    prov: "YouTube",
+    img_path: "/logos/yt.png",
+    img_alt: "YouTube logo",
   },
 ];
 ---
@@ -54,9 +71,16 @@ const list = [
         <p>名前は胡乱 + Radio + 怠惰な + 日曜午後に好きな格好と共有の趣味を合わせた形。</p>
 
         <h3>Listen to</h3>
-        <a href="#episodes" class="link--underline">Go to each Episodes</a>
-        <ul>
-          <li><a href="https://youtube.com/@uronradio.lazynoon?si=1mC6WVRelKpqdCgn" class="link--underline link--external" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+        <a href="#episodes" class="link--underline" id="jump_to_ep_list">Go to Episodes List</a>
+
+        <ul class="sns_list">
+          {sns_list.map((item) => (
+          <li>
+            <a href={item.link} target="_blank" rel="noopener noreferrer">
+              <img src={item.img_path} class="sns_logo" id={item.prov} alt={item.img_alt}>
+            </a>
+          </li>
+          ))}
         </ul>
 
 
@@ -84,12 +108,14 @@ const list = [
 			<section class="episodes" id="episodes">
 				<h2>Episodes</h2>
 				<ol>
-					{list.map((item) => (
+					{ep_list.map((item) => (
 						<li>
 							<article>
 								<h3 class="ep_title">#{item.number} {item.title}</h3>
+                <p class="ep_datetime">{item.datetime}</p>
 								<p class="ep_desc">{item.desc}</p>
                 <a href={item.yt} class="link--underline link--external" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href={item.sp} class="link--underline link--external" target="_blank" rel="noopener noreferrer">Spotify</a>
 							</article>
 						</li>
 					))}
@@ -209,18 +235,43 @@ const list = [
     ul {
       padding-left: 1rem;
     }
+    .sns_list {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+    }
 
     .mem_name {
       font-size: 1.2rem;
       font-weight: bold;
     }
 
+    .sns_logo {
+      width: 5rem;
+    }
+
+    #spotify {
+      width: 4rem;
+    }
+
+    #jump_to_ep_list {
+      margin-left: 1rem;
+    }
+    #jump_to_ep_list::before {
+      content: "⇒";
+      margin-right: 0.5rem;
+    }
   }
 
   .episodes {
     ol {
       list-style: none;
       padding-left: 0;
+
+      .ep_datetime {
+        font-family: var(--base-fonts-mono);
+      }
     }
   }
 </style>

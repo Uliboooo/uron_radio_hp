@@ -13,7 +13,31 @@ import Footer from "../components/Footer.astro";
   aria-label="Toggle color theme"
   aria-pressed="false"
 >
-  <span class="theme-toggle__icon" aria-hidden="true">☀️</span>
+  <span class="theme-toggle__icon" aria-hidden="true">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 44 44"
+      fill="none"
+      stroke="#f59e0b"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      style="transform: translateY(1px);"
+      aria-hidden="true"
+    >
+      <circle cx="22" cy="22" r="7"></circle>
+      <line x1="22" y1="3" x2="22" y2="8"></line>
+      <line x1="22" y1="36" x2="22" y2="41"></line>
+      <line x1="3" y1="22" x2="8" y2="22"></line>
+      <line x1="36" y1="22" x2="41" y2="22"></line>
+      <line x1="8" y1="8" x2="11.5" y2="11.5"></line>
+      <line x1="32.5" y1="32.5" x2="36" y2="36"></line>
+      <line x1="36" y1="8" x2="32.5" y2="11.5"></line>
+      <line x1="11.5" y1="32.5" x2="8" y2="36"></line>
+    </svg>
+  </span>
 </button>
 
 <section id="hero" class="hero">
@@ -43,6 +67,50 @@ import Footer from "../components/Footer.astro";
 </main>
 
 <script>
+  const ICONS = {
+    moon: `<svg xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 44 44"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    style="transform: translateY(1px);"
+    aria-hidden="true">
+    <path d="M28 6
+      C18 7, 11 15, 11 24
+      C11 33, 18 39, 27 39
+      C33 39, 38 36, 41 31
+      C35 32, 29 30, 24 25
+      C19 20, 17 13, 18 7
+      C21 6, 24 5.5, 28 6Z"/>
+  </svg>`,
+
+    sun: `<svg xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 44 44"
+    fill="none"
+    stroke="#f59e0b"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    style="transform: translateY(1px);"
+    aria-hidden="true">
+    <circle cx="22" cy="22" r="7"/>
+    <line x1="22" y1="3"  x2="22" y2="8"/>
+    <line x1="22" y1="36" x2="22" y2="41"/>
+    <line x1="3"  y1="22" x2="8"  y2="22"/>
+    <line x1="36" y1="22" x2="41" y2="22"/>
+    <line x1="8"  y1="8"  x2="11.5" y2="11.5"/>
+    <line x1="32.5" y1="32.5" x2="36" y2="36"/>
+    <line x1="36" y1="8"  x2="32.5" y2="11.5"/>
+    <line x1="11.5" y1="32.5" x2="8"  y2="36"/>
+  </svg>`,
+  };
+
   const header = document.getElementById("site-header");
   const hero = document.getElementById("hero");
   const title = document.getElementById("title");
@@ -57,7 +125,7 @@ import Footer from "../components/Footer.astro";
     document.documentElement.style.colorScheme = theme;
 
     if (themeIcon) {
-      themeIcon.textContent = theme === "dark" ? "🌙" : "☀️";
+      themeIcon.innerHTML = theme === "dark" ? ICONS.moon : ICONS.sun;
     }
 
     themeToggle?.setAttribute("aria-pressed", String(theme === "dark"));
