@@ -59,6 +59,16 @@ const sns_list = [
 
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" is:inline>
+      {JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "PodcastSeries",
+        name: siteName,
+        description,
+        url: canonical,
+        image,
+      })}
+    </script>
 		<script is:inline>
 			(() => {
 				const storageKey = "theme";

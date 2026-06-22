@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uron-radio.uliboooo.dev/sitemap-index.xml
