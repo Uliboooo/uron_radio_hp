@@ -1,43 +1,28 @@
-# Astro Starter Kit: Minimal
+# うろんRadio@LazyNoon
 
-```sh
-bun create astro@latest -- --template minimal
-```
+## About
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+情報系大学生2人による胡乱な話をしていく雑談ラジオです。  
+最近あったIT関連の話から、プログラミングの話、人生観まで、学生による胡乱な話です。
 
-## 🚀 Project Structure
+名前は胡乱 + Radio + 怠惰な + 日曜午後に好きな格好と共有の趣味を合わせた形。
 
-Inside of your Astro project, you'll see the following folders and files:
+## Members
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+### Uliboooo/瀬梨
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+(19) 文字と小説とプログラミングが好きです。Rust/Linux
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- X: https://x.com/Uliboooo
+- About Me: https://about.uliboooo.dev/uliboooo/
+- GitHub: https://github.com/Uliboooo
 
-Any static assets, like images, can be placed in the `public/` directory.
+### 八取 來亜
 
-## 🧞 Commands
+大学で情報学について学ぶ。主にサイバーセキュリティの講義を受け、現在は技術系ブログサービスでポエムを書き漁る仕事に従事(予定)。言語はRustとTypeScript、環境はLinux(特にArch LinuxとNixOS)とNeovim推し。
 
-All commands are run from the root of the project, from a terminal:
+- X: https://x.com/Raia_Hattorio
+- Zenn: https://zenn.dev/raia_hattori
+- GitHub: https://github.com/liar2357
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Episodes

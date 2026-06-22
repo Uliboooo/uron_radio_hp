@@ -4,17 +4,17 @@ import Footer from "../components/Footer.astro";
 
 <header id="site-header" class="header">
   <h1>うろんRadio@LazyNoon</h1>
-
-  <button
-    id="theme-toggle"
-    class="theme-toggle"
-    type="button"
-    aria-label="Toggle color theme"
-    aria-pressed="false"
-  >
-    <span class="theme-toggle__icon" aria-hidden="true">☀️</span>
-  </button>
 </header>
+
+<button
+  id="theme-toggle"
+  class="theme-toggle"
+  type="button"
+  aria-label="Toggle color theme"
+  aria-pressed="false"
+>
+  <span class="theme-toggle__icon" aria-hidden="true">☀️</span>
+</button>
 
 <section id="hero" class="hero">
   <div id="title" class="title">
@@ -254,7 +254,7 @@ import Footer from "../components/Footer.astro";
 
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
 
     padding: 0 1rem;
 
@@ -284,29 +284,44 @@ import Footer from "../components/Footer.astro";
     margin: 0;
     font-size: 1.2rem;
     font-weight: 600;
+    text-align: center;
   }
 
   .theme-toggle {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 3.25rem;
+    height: 3.25rem;
 
     padding: 0;
     border: 0;
     border-radius: 999px;
 
+    backdrop-filter: blur(18px);
     background: var(--toggle-background);
     color: inherit;
     cursor: pointer;
 
-    transition: background-color 200ms ease;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+
+    transition:
+      background-color 200ms ease,
+      transform 200ms ease,
+      box-shadow 200ms ease;
+
+    z-index: 1001;
   }
 
   .theme-toggle:hover {
     background: var(--toggle-background-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgb(0 0 0 / 0.22);
   }
 
   .theme-toggle:focus-visible {
@@ -315,7 +330,7 @@ import Footer from "../components/Footer.astro";
   }
 
   .theme-toggle__icon {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     line-height: 1;
   }
 
