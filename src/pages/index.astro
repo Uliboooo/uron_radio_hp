@@ -1,6 +1,14 @@
 ---
-import "../style/global.css";
+import "../styles/global.css";
 import Layout from "../components/Layout.astro";
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const siteName = "うろんRadio";
+const title = "うろんRadio@LazyNoon";
+const description =
+  "情報系大学生2人による胡乱な話をしていく雑談ラジオです。最近あったIT関連の話から、プログラミングの話、人生観まで、学生による胡乱な話です。";
+const image = new URL("/header_og.webp", Astro.site).href;
 
 const ep_list = [
   {
@@ -32,8 +40,23 @@ const sns_list = [
 <html lang="ja">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content="ja_JP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <meta name="description" content={description} />
+
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<script is:inline>
@@ -64,7 +87,11 @@ const sns_list = [
 	<body>
 		<Layout>
 			<section class="members">
-				<h2>About</h2>
+        <div id="about_sec">
+          <h2>About</h2>
+          <a href="https://x.com/UronRadio" class="link--underline link--external" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
+
 				<p>
 					情報系大学生2人による胡乱な話をしていく雑談ラジオです。<br />最近あったIT関連の話から、プログラミングの話、人生観まで、学生による胡乱な話です。
 				</p>
@@ -232,6 +259,11 @@ const sns_list = [
   }
 
   .members {
+    #about_sec {
+      display: flex;
+      gap: 1rem;
+      align-items: baseline;
+    }
     ul {
       padding-left: 1rem;
     }
