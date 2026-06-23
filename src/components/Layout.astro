@@ -3,7 +3,9 @@ import Footer from "../components/Footer.astro";
 ---
 
 <header id="site-header" class="header">
-  <h1>うろんRadio@LazyNoon</h1>
+  <h1>
+    <span class="title__prefix">うろんRadio</span><span class="title__at">@LazyNoon</span>
+  </h1>
 </header>
 
 <button
@@ -42,7 +44,9 @@ import Footer from "../components/Footer.astro";
 
 <section id="hero" class="hero">
   <div id="title" class="title">
-    <h1>うろんRadio@LazyNoon</h1>
+    <h1>
+      <span class="title__prefix">うろんRadio</span><span class="title__at">@LazyNoon</span>
+    </h1>
     <p class="sub_title">~スーツとスカートとVim~</p>
   </div>
 
@@ -281,6 +285,11 @@ import Footer from "../components/Footer.astro";
     line-height: 1.1;
   }
 
+  .title__prefix,
+  .title__at {
+    display: inline;
+  }
+
   .sub_title {
     margin-top: 0.75rem;
 
@@ -353,6 +362,12 @@ import Footer from "../components/Footer.astro";
     font-size: 1.2rem;
     font-weight: 600;
     text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .title__at {
+      display: block;
+    }
   }
 
   .theme-toggle {
